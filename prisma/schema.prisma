@@ -1,0 +1,1230 @@
+// Alt Central — Schema Prisma
+// Domínios: Core · Clientes · Contratos · Onboarding · Operação · Demandas · Academy · Ranking · Interno
+// Princípio: entidades modelam eventos, não apenas estado atual
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================================
+// ENUMS GLOBAIS
+// ============================================================
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+enum RoleType {
+  CEO
+  MANAGER
+  CS
+  EDITOR
+  DESIGNER
+  TRAFFIC
+  COPY_WRITER
+  FINANCIAL
+  INTERN
+  CLIENT_PORTAL
+}
+
+enum EmploymentType {
+  CLT
+  PJ
+  INTERN
+  PARTNER
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum ClientStatus {
+  ACTIVE
+  INACTIVE
+  ONBOARDING
+  AT_RISK
+  CHURNED
+  PROSPECT
+}
+
+enum ContractType {
+  MONTHLY
+  QUARTERLY
+  ANNUAL
+  PROJECT
+  RETAINER
+}
+
+enum ContractStatus {
+  ACTIVE
+  EXPIRING_SOON
+  EXPIRED
+  SUSPENDED
+  CANCELLED
+  NEGOTIATING
+}
+
+enum OnboardingStatus {
+  PENDING
+  IN_PROGRESS
+  BLOCKED
+  COMPLETED
+  CANCELLED
+}
+
+enum DemandStatus {
+  BACKLOG
+  WAITING_MATERIAL
+  READY_TO_PRODUCE
+  IN_PRODUCTION
+  INTERNAL_REVIEW
+  WAITING_CLIENT_APPROVAL
+  CLIENT_ADJUSTMENTS
+  COMPLETED
+  ARCHIVED
+  BLOCKED
+}
+
+enum DemandArea {
+  VIDEO
+  DESIGN
+  CAROUSEL
+  COPY
+  TRAFFIC
+  LANDING_PAGE
+  BRANDING
+  IMPLEMENTATION
+  REVIEW
+  INTERNAL
+  OTHER
+}
+
+enum DemandType {
+  NEW
+  REVISION
+  URGENT
+  RECURRING
+  EXTRA
+}
+
+enum DemandDelayReason {
+  INTERNAL
+  EDITOR
+  DESIGNER
+  CS
+  CLIENT
+  MISSING_MATERIAL
+  SCOPE_CHANGE
+  REWORK
+  OTHER
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  REVIEW
+  DONE
+  CANCELLED
+  BLOCKED
+}
+
+enum TaskType {
+  OPERATIONAL
+  ADMINISTRATIVE
+  COMMERCIAL
+  INTERNAL
+  CLIENT_RELATED
+  OTHER
+}
+
+enum HealthScore {
+  HEALTHY
+  ATTENTION
+  CRITICAL
+}
+
+enum ScoreEventType {
+  BONUS
+  PENALTY
+  ADJUSTMENT
+  REVERSAL
+}
+
+enum ScoreCategory {
+  ATTENDANCE
+  OPERATIONAL
+  COMMERCIAL
+  RECOGNITION
+  PENALTY_MINOR
+  PENALTY_MEDIUM
+  PENALTY_MAJOR
+  PENALTY_COMMERCIAL
+  PENALTY_CEO
+  CLEAN_WEEK
+  EXTRAORDINARY
+}
+
+enum ReviewStatus {
+  PENDING
+  UNDER_ANALYSIS
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+enum DenunciationStatus {
+  PENDING
+  UNDER_ANALYSIS
+  CONFIRMED
+  DISMISSED
+  CANCELLED
+}
+
+enum AlertType {
+  TIGHTROPE_WARNING
+  LAST_PLACE_STREAK
+  PERFORMANCE_REVIEW
+  DISMISSAL_RISK
+}
+
+enum AnnouncementPriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
+enum AnnouncementAudience {
+  ALL
+  CS
+  PRODUCTION
+  MANAGEMENT
+  SPECIFIC
+}
+
+enum MeetingStatus {
+  SCHEDULED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  RESCHEDULED
+}
+
+enum DocumentCategory {
+  SOP
+  REGULATION
+  CULTURE
+  CONTRACT_TEMPLATE
+  ONBOARDING
+  BRIEFING
+  OTHER
+}
+
+enum AuditAction {
+  CREATED
+  UPDATED
+  DELETED
+  ARCHIVED
+  STATUS_CHANGED
+  DEADLINE_CHANGED
+  BONUS_APPLIED
+  PENALTY_APPLIED
+  SCORE_REVERSED
+  REPORT_FILED
+  APPROVED
+  REJECTED
+  CONTRACT_CHANGED
+  ONBOARDING_PROGRESSED
+  DEMAND_MOVED
+  QUOTA_CONSUMED
+  REVIEW_REQUESTED
+  REVIEW_RESOLVED
+  USER_LOGIN
+  PERMISSION_CHANGED
+}
+
+// ============================================================
+// DOMÍNIO: CORE
+// ============================================================
+
+model User {
+  id             String         @id @default(cuid())
+  email          String         @unique
+  name           String
+  avatarUrl      String?
+  phone          String?
+  roleType       RoleType
+  employmentType EmploymentType @default(CLT)
+  status         UserStatus     @default(ACTIVE)
+  birthDate      DateTime?
+  startDate      DateTime?
+  department     String?
+  bio            String?
+  deletedAt      DateTime?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  // Ranking
+  rankingProfile RankingProfile?
+
+  // Operação
+  assignedDemands   DemandRequest[]       @relation("DemandAssignee")
+  requestedDemands  DemandRequest[]       @relation("DemandRequester")
+  operationLogs     OperationLog[]
+  tasks             Task[]                @relation("TaskAssignee")
+  createdTasks      Task[]                @relation("TaskCreator")
+  taskComments      TaskComment[]
+
+  // Reuniões
+  organizedMeetings Meeting[]             @relation("MeetingOrganizer")
+  meetingParticipants MeetingParticipant[]
+
+  // Clientes — responsáveis
+  csClients         Client[]              @relation("ClientCS")
+  managerClients    Client[]              @relation("ClientManager")
+
+  // Academy
+  academyProgress   AcademyProgress[]
+
+  // Score
+  appliedScoreEvents ScoreEvent[]         @relation("ScoreAppliedBy")
+  scoreReviewsSubmitted ScoreReview[]     @relation("ReviewSubmitter")
+  scoreReviewsAnalyzed  ScoreReview[]     @relation("ReviewAnalyst")
+  denunciationsReported ScoreDenunciation[] @relation("DenunciationReporter")
+  denunciationsAnalyzed ScoreDenunciation[] @relation("DenunciationAnalyst")
+
+  // Sistema
+  auditLogs         AuditLog[]
+  notifications     Notification[]
+  announcements     Announcement[]        @relation("AnnouncementAuthor")
+
+  @@map("users")
+}
+
+model AuditLog {
+  id         String      @id @default(cuid())
+  userId     String
+  user       User        @relation(fields: [userId], references: [id])
+  action     AuditAction
+  entity     String      // Nome da entidade: "Client", "DemandRequest", "ScoreEvent", etc.
+  entityId   String
+  before     Json?       // Estado anterior (para updates)
+  after      Json?       // Estado posterior
+  metadata   Json?       // Informações contextuais extras
+  ipAddress  String?
+  userAgent  String?
+  createdAt  DateTime    @default(now())
+
+  @@index([entity, entityId])
+  @@index([userId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  title     String
+  body      String
+  type      String   // demand_assigned, score_reviewed, meeting_reminder, etc.
+  entityId  String?
+  entity    String?
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+
+  @@index([userId, readAt])
+  @@map("notifications")
+}
+
+// ============================================================
+// DOMÍNIO: CLIENTES
+// ============================================================
+
+model Client {
+  id             String       @id @default(cuid())
+  name           String
+  company        String?
+  email          String?
+  phone          String?
+  website        String?
+  origin         String?      // indicação, inbound, outbound, etc.
+  sector         String?
+  status         ClientStatus @default(ACTIVE)
+  healthScore    Int          @default(100)  // 0-100
+  healthStatus   HealthScore  @default(HEALTHY)
+
+  // Responsáveis
+  csId       String?
+  cs         User?    @relation("ClientCS", fields: [csId], references: [id])
+  managerId  String?
+  manager    User?    @relation("ClientManager", fields: [managerId], references: [id])
+
+  // Datas relevantes
+  startedAt      DateTime?    // data de início como cliente
+  churnedAt      DateTime?
+  deletedAt      DateTime?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  // Relações
+  contacts        ClientContact[]
+  contract        Contract?
+  onboarding      OnboardingProcess?
+  operationLogs   OperationLog[]
+  meetings        Meeting[]
+  healthRecords   ClientHealthRecord[]
+  documents       ClientDocument[]
+  demands         DemandRequest[]
+  tasks           Task[]
+
+  @@map("clients")
+}
+
+model ClientContact {
+  id        String   @id @default(cuid())
+  clientId  String
+  client    Client   @relation(fields: [clientId], references: [id])
+  name      String
+  role      String?  // cargo/função
+  email     String?
+  phone     String?
+  isPrimary Boolean  @default(false)
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("client_contacts")
+}
+
+model ClientHealthRecord {
+  id            String      @id @default(cuid())
+  clientId      String
+  client        Client      @relation(fields: [clientId], references: [id])
+  score         Int         // 0-100
+  status        HealthScore
+  riskReason    String?
+  churnRisk     Int?        // 0-100
+  notes         String?
+  recordedById  String?
+  recordedAt    DateTime    @default(now())
+
+  // Sub-fatores do health score
+  delayScore        Int?    // impacto de atrasos
+  responseScore     Int?    // velocidade de resposta do cliente
+  meetingScore      Int?    // presença em reuniões
+  pendencyScore     Int?    // pendências abertas
+  onboardingScore   Int?    // status do onboarding
+  recurrenceScore   Int?    // recorrência de problemas
+  manualScore       Int?    // avaliação manual
+
+  @@index([clientId])
+  @@map("client_health_records")
+}
+
+model ClientDocument {
+  id          String   @id @default(cuid())
+  clientId    String
+  client      Client   @relation(fields: [clientId], references: [id])
+  name        String
+  url         String
+  mimeType    String?
+  category    String?
+  uploadedBy  String?
+  createdAt   DateTime @default(now())
+
+  @@map("client_documents")
+}
+
+// ============================================================
+// DOMÍNIO: CONTRATOS
+// ============================================================
+
+model Contract {
+  id            String         @id @default(cuid())
+  clientId      String         @unique
+  client        Client         @relation(fields: [clientId], references: [id])
+  type          ContractType
+  status        ContractStatus @default(ACTIVE)
+  value         Decimal        @db.Decimal(10, 2)
+  startDate     DateTime
+  endDate       DateTime?
+  renewalDate   DateTime?
+  fileUrl       String?
+  notes         String?
+
+  // Escopo estruturado (flexível via JSON)
+  scope         Json?
+
+  // Franquia
+  monthlyQuota      Decimal?   @db.Decimal(10, 2)  // valor da franquia mensal
+  remainingQuota    Decimal?   @db.Decimal(10, 2)
+
+  deletedAt     DateTime?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  addenda       ContractAddendum[]
+  serviceCycles ServiceCycle[]
+
+  @@map("contracts")
+}
+
+model ContractAddendum {
+  id          String   @id @default(cuid())
+  contractId  String
+  contract    Contract @relation(fields: [contractId], references: [id])
+  description String
+  valueChange Decimal? @db.Decimal(10, 2)
+  effectiveAt DateTime
+  fileUrl     String?
+  createdBy   String?
+  createdAt   DateTime @default(now())
+
+  @@map("contract_addenda")
+}
+
+model ServiceCycle {
+  id          String    @id @default(cuid())
+  contractId  String
+  contract    Contract  @relation(fields: [contractId], references: [id])
+  startDate   DateTime
+  endDate     DateTime
+  quotaValue  Decimal   @db.Decimal(10, 2)
+  usedQuota   Decimal   @default(0) @db.Decimal(10, 2)
+  isActive    Boolean   @default(true)
+  closedAt    DateTime?
+  createdAt   DateTime  @default(now())
+
+  quotaConsumptions QuotaConsumption[]
+
+  @@map("service_cycles")
+}
+
+model QuotaConsumption {
+  id            String       @id @default(cuid())
+  serviceCycleId String
+  serviceCycle  ServiceCycle @relation(fields: [serviceCycleId], references: [id])
+  demandId      String?
+  description   String
+  amount        Decimal      @db.Decimal(10, 2)
+  consumedAt    DateTime     @default(now())
+  consumedBy    String?
+
+  @@map("quota_consumptions")
+}
+
+// ============================================================
+// DOMÍNIO: ONBOARDING
+// ============================================================
+
+model OnboardingProcess {
+  id             String           @id @default(cuid())
+  clientId       String           @unique
+  client         Client           @relation(fields: [clientId], references: [id])
+  status         OnboardingStatus @default(PENDING)
+  responsibleId  String?
+  deadline       DateTime?
+  startedAt      DateTime?
+  completedAt    DateTime?
+  notes          String?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  steps          OnboardingStep[]
+
+  @@map("onboarding_processes")
+}
+
+model OnboardingStep {
+  id                String            @id @default(cuid())
+  onboardingId      String
+  onboarding        OnboardingProcess @relation(fields: [onboardingId], references: [id])
+  key               String            // briefing_received, contract_signed, kickoff_scheduled, etc.
+  title             String
+  description       String?
+  isRequired        Boolean           @default(true)
+  isCompleted       Boolean           @default(false)
+  responsibleId     String?
+  completedAt       DateTime?
+  deadline          DateTime?
+  notes             String?
+  order             Int               @default(0)
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  logs              OnboardingStepLog[]
+
+  @@unique([onboardingId, key])
+  @@map("onboarding_steps")
+}
+
+model OnboardingStepLog {
+  id          String         @id @default(cuid())
+  stepId      String
+  step        OnboardingStep @relation(fields: [stepId], references: [id])
+  action      String         // completed, reopened, note_added, responsible_changed
+  performedBy String?
+  notes       String?
+  createdAt   DateTime       @default(now())
+
+  @@map("onboarding_step_logs")
+}
+
+// ============================================================
+// DOMÍNIO: OPERAÇÃO
+// ============================================================
+
+model OperationLog {
+  id           String   @id @default(cuid())
+  clientId     String
+  client       Client   @relation(fields: [clientId], references: [id])
+  authorId     String
+  author       User     @relation(fields: [authorId], references: [id])
+  subject      String
+  type         String   // call, meeting, email, internal, delivery, review, alert
+  priority     Priority @default(MEDIUM)
+  requested    String?  // o que foi solicitado
+  executed     String?  // o que foi realizado
+  observations String?
+  attachments  Json?    // array de URLs
+  linkedTaskId String?
+  linkedDemandId String?
+  occurredAt   DateTime @default(now())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([clientId])
+  @@map("operation_logs")
+}
+
+model Task {
+  id           String     @id @default(cuid())
+  title        String
+  description  String?
+  status       TaskStatus @default(TODO)
+  type         TaskType   @default(OPERATIONAL)
+  priority     Priority   @default(MEDIUM)
+  dueDate      DateTime?
+  completedAt  DateTime?
+
+  // Responsabilidade
+  assigneeId   String?
+  assignee     User?      @relation("TaskAssignee", fields: [assigneeId], references: [id])
+  createdById  String
+  createdBy    User       @relation("TaskCreator", fields: [createdById], references: [id])
+
+  // Vínculo
+  clientId     String?
+  client       Client?    @relation(fields: [clientId], references: [id])
+  demandId     String?
+  department   String?
+
+  checklist    Json?      // array de { id, label, done }
+  tags         String[]
+
+  deletedAt    DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  comments     TaskComment[]
+  attachments  TaskAttachment[]
+
+  @@index([assigneeId, status])
+  @@map("tasks")
+}
+
+model TaskComment {
+  id        String   @id @default(cuid())
+  taskId    String
+  task      Task     @relation(fields: [taskId], references: [id])
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id])
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("task_comments")
+}
+
+model TaskAttachment {
+  id          String   @id @default(cuid())
+  taskId      String
+  task        Task     @relation(fields: [taskId], references: [id])
+  name        String
+  url         String
+  mimeType    String?
+  uploadedBy  String?
+  createdAt   DateTime @default(now())
+
+  @@map("task_attachments")
+}
+
+// ============================================================
+// DOMÍNIO: DEMANDAS / PRODUÇÃO
+// ============================================================
+
+model DemandRequest {
+  id              String        @id @default(cuid())
+  title           String
+  description     String?
+  area            DemandArea
+  type            DemandType    @default(NEW)
+  status          DemandStatus  @default(BACKLOG)
+  priority        Priority      @default(MEDIUM)
+
+  // Partes envolvidas
+  clientId        String
+  client          Client        @relation(fields: [clientId], references: [id])
+  requesterId     String
+  requester       User          @relation("DemandRequester", fields: [requesterId], references: [id])
+  assigneeId      String?
+  assignee        User?         @relation("DemandAssignee", fields: [assigneeId], references: [id])
+
+  // Prazo e entrega
+  dueDate         DateTime?
+  deliveredAt     DateTime?
+  slaDeadline     DateTime?
+
+  // Franquia
+  consumesQuota   Boolean       @default(false)
+  quotaAmount     Decimal?      @db.Decimal(10, 2)
+
+  // Contexto
+  driveUrl        String?
+  origin          String?       // cliente, interno, comercial
+  tags            String[]
+  checklist       Json?         // checklist inicial
+  observations    String?
+  attachments     Json?
+
+  // Métricas
+  reworkCount     Int           @default(0)
+  isDelayed       Boolean       @default(false)
+  delayedSince    DateTime?
+
+  deletedAt       DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  statusLogs      DemandStatusLog[]
+  comments        DemandComment[]
+  approvals       DemandApproval[]
+  reworks         ReworkRecord[]
+  delayReasons    DelayRecord[]
+
+  @@index([clientId, status])
+  @@index([assigneeId, status])
+  @@map("demand_requests")
+}
+
+model DemandStatusLog {
+  id          String        @id @default(cuid())
+  demandId    String
+  demand      DemandRequest @relation(fields: [demandId], references: [id])
+  fromStatus  DemandStatus?
+  toStatus    DemandStatus
+  changedById String
+  reason      String?
+  notes       String?
+  createdAt   DateTime      @default(now())
+
+  @@index([demandId])
+  @@map("demand_status_logs")
+}
+
+model DemandComment {
+  id          String        @id @default(cuid())
+  demandId    String
+  demand      DemandRequest @relation(fields: [demandId], references: [id])
+  authorId    String
+  authorName  String        // desnormalizado para histórico
+  content     String
+  attachments Json?
+  isInternal  Boolean       @default(true)  // interno vs visível para cliente
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@map("demand_comments")
+}
+
+model DemandApproval {
+  id          String        @id @default(cuid())
+  demandId    String
+  demand      DemandRequest @relation(fields: [demandId], references: [id])
+  reviewerId  String
+  isApproved  Boolean?      // null = pendente
+  feedback    String?
+  reviewedAt  DateTime?
+  createdAt   DateTime      @default(now())
+
+  @@map("demand_approvals")
+}
+
+model ReworkRecord {
+  id          String             @id @default(cuid())
+  demandId    String
+  demand      DemandRequest      @relation(fields: [demandId], references: [id])
+  reason      DemandDelayReason?
+  description String
+  requestedBy String?
+  resolvedAt  DateTime?
+  createdAt   DateTime           @default(now())
+
+  @@map("rework_records")
+}
+
+model DelayRecord {
+  id          String             @id @default(cuid())
+  demandId    String
+  demand      DemandRequest      @relation(fields: [demandId], references: [id])
+  reason      DemandDelayReason
+  description String?
+  dayCount    Int                @default(0)
+  resolvedAt  DateTime?
+  createdAt   DateTime           @default(now())
+
+  @@map("delay_records")
+}
+
+model SlaRule {
+  id           String     @id @default(cuid())
+  area         DemandArea
+  type         DemandType
+  priority     Priority
+  deadlineHours Int       // prazo em horas úteis
+  isActive     Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@unique([area, type, priority])
+  @@map("sla_rules")
+}
+
+// ============================================================
+// DOMÍNIO: ACADEMY
+// ============================================================
+
+model AcademyCategory {
+  id          String          @id @default(cuid())
+  name        String
+  slug        String          @unique
+  description String?
+  color       String?
+  icon        String?
+  order       Int             @default(0)
+  isActive    Boolean         @default(true)
+  createdAt   DateTime        @default(now())
+
+  courses     AcademyCourse[]
+
+  @@map("academy_categories")
+}
+
+model AcademyCourse {
+  id            String           @id @default(cuid())
+  categoryId    String
+  category      AcademyCategory  @relation(fields: [categoryId], references: [id])
+  title         String
+  slug          String           @unique
+  description   String?
+  thumbnail     String?
+  durationMins  Int              @default(0)
+  isRequired    Boolean          @default(false)
+  isPublished   Boolean          @default(true)
+  targetRoles   RoleType[]       // quais papéis devem fazer
+  order         Int              @default(0)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  lessons       AcademyLesson[]
+  progress      AcademyProgress[]
+
+  @@map("academy_courses")
+}
+
+model AcademyLesson {
+  id           String        @id @default(cuid())
+  courseId     String
+  course       AcademyCourse @relation(fields: [courseId], references: [id])
+  title        String
+  description  String?
+  videoUrl     String?
+  durationMins Int           @default(0)
+  order        Int           @default(0)
+  isRequired   Boolean       @default(true)
+  attachments  Json?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  progress     AcademyProgress[]
+
+  @@map("academy_lessons")
+}
+
+model AcademyProgress {
+  id            String        @id @default(cuid())
+  userId        String
+  user          User          @relation(fields: [userId], references: [id])
+  courseId      String
+  course        AcademyCourse @relation(fields: [courseId], references: [id])
+  lessonId      String?
+  lesson        AcademyLesson? @relation(fields: [lessonId], references: [id])
+  completedAt   DateTime?
+  progressPct   Int           @default(0) // 0-100
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@unique([userId, courseId, lessonId])
+  @@map("academy_progress")
+}
+
+// ============================================================
+// DOMÍNIO: RANKING
+// ============================================================
+
+model RankingProfile {
+  id             String  @id @default(cuid())
+  userId         String  @unique
+  user           User    @relation(fields: [userId], references: [id])
+  baseScore      Int     @default(300)
+  currentScore   Int     @default(300)
+  lastPlaceCount Int     @default(0)   // vezes em último no ano
+  alertCount     Int     @default(0)   // alertas no ano
+  isOnTightrope  Boolean @default(false)
+
+  scoreEvents    ScoreEvent[]
+  attendances    AttendanceRecord[]
+  cleanWeeks     CleanWeek[]
+  alerts         Alert[]
+  tightrope      TightropeRecord?
+  periodSnapshots RankingPeriodSnapshot[]
+
+  @@map("ranking_profiles")
+}
+
+model RankingPeriod {
+  id          String   @id @default(cuid())
+  year        Int
+  week        Int?     // null = período mensal ou anual
+  month       Int?
+  label       String   // "Semana 12 · 2025", "Março 2025", etc.
+  startDate   DateTime
+  endDate     DateTime
+  isCurrent   Boolean  @default(false)
+  isReset     Boolean  @default(false)  // se foi um período de reset anual
+  createdAt   DateTime @default(now())
+
+  scoreEvents ScoreEvent[]
+  snapshots   RankingPeriodSnapshot[]
+
+  @@unique([year, week, month])
+  @@map("ranking_periods")
+}
+
+model RankingPeriodSnapshot {
+  id           String         @id @default(cuid())
+  periodId     String
+  period       RankingPeriod  @relation(fields: [periodId], references: [id])
+  profileId    String
+  profile      RankingProfile @relation(fields: [profileId], references: [id])
+  rank         Int
+  score        Int
+  isLastPlace  Boolean        @default(false)
+  createdAt    DateTime       @default(now())
+
+  @@unique([periodId, profileId])
+  @@map("ranking_period_snapshots")
+}
+
+model ScoreEvent {
+  id            String         @id @default(cuid())
+  profileId     String
+  profile       RankingProfile @relation(fields: [profileId], references: [id])
+  periodId      String
+  period        RankingPeriod  @relation(fields: [periodId], references: [id])
+  type          ScoreEventType
+  category      ScoreCategory
+  points        Int            // positivo ou negativo
+  reason        String
+  description   String?
+  appliedById   String
+  appliedBy     User           @relation("ScoreAppliedBy", fields: [appliedById], references: [id])
+  isReversed    Boolean        @default(false)
+  reversedAt    DateTime?
+  reversedBy    String?
+  metadata      Json?          // ex: { penaltyLevel: "CEO", requiresFeedback: true }
+  createdAt     DateTime       @default(now())
+
+  reviews       ScoreReview[]
+
+  @@index([profileId, periodId])
+  @@map("score_events")
+}
+
+model ScoreRule {
+  id          String        @id @default(cuid())
+  category    ScoreCategory
+  name        String
+  description String?
+  points      Int
+  isAutomatic Boolean       @default(false)
+  isActive    Boolean       @default(true)
+  metadata    Json?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@map("score_rules")
+}
+
+model AttendanceRecord {
+  id          String         @id @default(cuid())
+  profileId   String
+  profile     RankingProfile @relation(fields: [profileId], references: [id])
+  date        DateTime
+  isPresent   Boolean
+  isJustified Boolean        @default(false)
+  justification String?
+  recordedBy  String?
+  createdAt   DateTime       @default(now())
+
+  @@unique([profileId, date])
+  @@map("attendance_records")
+}
+
+model CleanWeek {
+  id          String         @id @default(cuid())
+  profileId   String
+  profile     RankingProfile @relation(fields: [profileId], references: [id])
+  periodId    String
+  weekStart   DateTime
+  weekEnd     DateTime
+  bonusPoints Int            @default(0)
+  createdAt   DateTime       @default(now())
+
+  @@map("clean_weeks")
+}
+
+model Alert {
+  id          String         @id @default(cuid())
+  profileId   String
+  profile     RankingProfile @relation(fields: [profileId], references: [id])
+  type        AlertType
+  description String
+  isResolved  Boolean        @default(false)
+  resolvedAt  DateTime?
+  resolvedBy  String?
+  createdAt   DateTime       @default(now())
+
+  @@map("alerts")
+}
+
+model TightropeRecord {
+  id                   String         @id @default(cuid())
+  profileId            String         @unique
+  profile              RankingProfile @relation(fields: [profileId], references: [id])
+  isActive             Boolean        @default(false)
+  startedAt            DateTime?
+  consecutiveLastPlace Int            @default(0)
+  yearlyLastPlaceCount Int            @default(0)
+  consequence          String?        // warning, improvement_plan, dismissal
+  resolvedAt           DateTime?
+  notes                String?
+  updatedAt            DateTime       @updatedAt
+
+  @@map("tightrope_records")
+}
+
+model ScoreReview {
+  id              String        @id @default(cuid())
+  scoreEventId    String
+  scoreEvent      ScoreEvent    @relation(fields: [scoreEventId], references: [id])
+  submittedById   String
+  submittedBy     User          @relation("ReviewSubmitter", fields: [submittedById], references: [id])
+  analystId       String?
+  analyst         User?         @relation("ReviewAnalyst", fields: [analystId], references: [id])
+  status          ReviewStatus  @default(PENDING)
+  justification   String
+  evidenceUrl     String?
+  analystNotes    String?
+  resolvedAt      DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  // Regra: submittedById != analystId (nunca aprova a própria revisão)
+  @@map("score_reviews")
+}
+
+model ScoreDenunciation {
+  id              String              @id @default(cuid())
+  reportedById    String
+  reportedBy      User                @relation("DenunciationReporter", fields: [reportedById], references: [id])
+  targetProfileId String
+  analystId       String?
+  analyst         User?               @relation("DenunciationAnalyst", fields: [analystId], references: [id])
+  status          DenunciationStatus  @default(PENDING)
+  description     String
+  evidenceUrl     String?
+  isConfidential  Boolean             @default(true)
+  analystNotes    String?
+  resolvedAt      DateTime?
+  autoEffect      Json?               // efeito automático se aprovada
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+
+  @@map("score_denunciations")
+}
+
+model AnnualReset {
+  id              String   @id @default(cuid())
+  year            Int      @unique
+  executedAt      DateTime
+  executedBy      String
+  notes           String?
+  profilesReset   Int      @default(0)
+  createdAt       DateTime @default(now())
+
+  @@map("annual_resets")
+}
+
+model RewardCatalog {
+  id          String   @id @default(cuid())
+  year        Int
+  title       String
+  description String?
+  minScore    Int      // pontuação mínima para ganhar
+  rank        Int?     // ou posição mínima no ranking
+  reward      String   // o que ganha (viagem, bônus, etc.)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  @@map("reward_catalog")
+}
+
+// ============================================================
+// DOMÍNIO: INTERNO
+// ============================================================
+
+model Announcement {
+  id          String               @id @default(cuid())
+  title       String
+  content     String
+  priority    AnnouncementPriority @default(NORMAL)
+  audience    AnnouncementAudience @default(ALL)
+  audienceIds String[]             // IDs específicos se SPECIFIC
+  authorId    String
+  author      User                 @relation("AnnouncementAuthor", fields: [authorId], references: [id])
+  startsAt    DateTime
+  endsAt      DateTime?
+  isPinned    Boolean              @default(false)
+  isActive    Boolean              @default(true)
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+
+  @@map("announcements")
+}
+
+model Meeting {
+  id            String        @id @default(cuid())
+  title         String
+  description   String?
+  status        MeetingStatus @default(SCHEDULED)
+  scheduledAt   DateTime
+  durationMins  Int?
+  location      String?       // sala, link, etc.
+  meetingUrl    String?
+
+  // Vínculos
+  clientId      String?
+  client        Client?       @relation(fields: [clientId], references: [id])
+  organizerId   String
+  organizer     User          @relation("MeetingOrganizer", fields: [organizerId], references: [id])
+
+  // Resultado
+  agenda        String?
+  decisions     String?
+  nextSteps     String?
+  recordingUrl  String?
+
+  cancelledAt   DateTime?
+  cancelReason  String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  participants  MeetingParticipant[]
+
+  @@map("meetings")
+}
+
+model MeetingParticipant {
+  id          String   @id @default(cuid())
+  meetingId   String
+  meeting     Meeting  @relation(fields: [meetingId], references: [id])
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  attended    Boolean?
+  createdAt   DateTime @default(now())
+
+  @@unique([meetingId, userId])
+  @@map("meeting_participants")
+}
+
+model InternalDocument {
+  id           String           @id @default(cuid())
+  title        String
+  category     DocumentCategory
+  content      String?          // markdown
+  fileUrl      String?
+  version      Int              @default(1)
+  isPublic     Boolean          @default(true)  // todos da equipe
+  targetRoles  RoleType[]
+  tags         String[]
+  authorId     String?
+  lastEditedBy String?
+  publishedAt  DateTime?
+  archivedAt   DateTime?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  @@map("internal_documents")
+}
+
+model QuickLink {
+  id          String    @id @default(cuid())
+  title       String
+  url         String
+  icon        String?
+  category    String?
+  targetRoles RoleType[]
+  order       Int       @default(0)
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+
+  @@map("quick_links")
+}
+
+model CalendarEvent {
+  id          String    @id @default(cuid())
+  title       String
+  description String?
+  type        String    // meeting, deadline, birthday, internal_event
+  startAt     DateTime
+  endAt       DateTime?
+  allDay      Boolean   @default(false)
+  entityId    String?   // meetingId, taskId, etc.
+  entity      String?
+  color       String?
+  createdBy   String?
+  createdAt   DateTime  @default(now())
+
+  @@map("calendar_events")
+}
