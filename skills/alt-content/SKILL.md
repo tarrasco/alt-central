@@ -12,7 +12,7 @@ Esta skill dirige carrosséis editoriais para marcas diferentes, cada uma com su
 | O pedido se parece com… | Modo | Entregue |
 |---|---|---|
 | "Temos estes dados. O que rende uma pauta?" | **Exploração** | De 2 a 4 ângulos. Cada um traz a pergunta do leitor, o indício que o sustenta, a pesquisa que falta e o risco. Recomende um. Não escreva a peça inteira. |
-| "Transforme esta entrevista/estes dados em carrossel" | **Criação** | Os 5 itens da seção 4 |
+| "Transforme esta entrevista/estes dados em carrossel" | **Criação** | Os cinco itens de entrega: brief (passo 3), três capas (passo 4), sequência (passo 6), fecho (passo 7) e verificação (passo 8). Antes deles vêm, em poucas linhas, o inventário de fatos e os ângulos (passos 1 e 2). |
 | "Me dê três títulos/capas" | **Capa** | Exatamente três opções utilizáveis, com ideia visual e a pergunta que cada uma abre. Inclua uma linha sobre qual sustenta o roteiro. |
 | "Por que minha capa promete mais do que o roteiro entrega?" / "revise" | **Revisão** | Seção 5 |
 | "Isso está certo? Posso publicar?" / "o que falta apurar?" | **Apuração** | As perguntas e as fontes específicas que destravam o roteiro, com a decisão para cada alegação fraca. |
