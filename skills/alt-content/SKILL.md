@@ -33,7 +33,7 @@ Procure no pedido o **tema ou material bruto**, o **leitor**, a **marca** (voz, 
 
 1. **Todo fato publicado tem quatro coordenadas.** São elas: sujeito (quem ou o quê), métrica e unidade, período ou janela, e grau de certeza, que o verbo carrega ("faturou", "projeta faturar", "captou", "tinha voltado até o fechamento"). Confira as quatro primeiro no título, onde o erro custa mais.
 2. **Denominador à vista.** Escreva "84 de 120" antes de escrever "70%" e diga o que é o 100%. Não troque a unidade no meio da peça, por exemplo de copos para clientes ou de receita da empresa para fortuna da pessoa.
-3. **A capa promete uma pergunta.** Escreva a pergunta que um leitor formularia depois de ver só a capa, com as palavras do leitor, e indique o slide que a responde. Se nenhum slide responde, mude a capa.
+3. **A capa promete uma pergunta.** Escreva a pergunta que um leitor formularia depois de ver só a capa, com as palavras do leitor, e indique o slide que a responde. Se nenhum slide responde, mude a capa. Distinga duas perguntas. O **gancho** é a curiosidade que o S02 ou o S03 paga. A **pergunta principal** é a que a peça inteira resolve e que serve ao objetivo. Quando forem diferentes, a capa precisa anunciar as duas, em geral o gancho no título e a principal na linha de apoio. Na referência, esse é o papel da linha que muda o destinatário e dá ao leitor uma razão para ler (P020, P063). Uma linha de apoio que só repete fatos desperdiça esse lugar.
 4. **O slide 2 acrescenta informação.** Antes de escrevê-lo, decida o que o leitor quer depois da capa. Se quer saber **o quê**, revele e abra a segunda pergunta. Se quer saber **por quê**, dê o fato que aperta o enigma. Se quer saber **como**, mostre o primeiro passo.
 5. **Cada resposta abre a pergunta seguinte, ou a peça termina ali.** Se depois de uma tela o leitor não tem motivo para passar à próxima, corte ou reordene.
 6. **Cada tela faz um trabalho que cabe em um verbo**, como datar a cena, apresentar a crença, mostrar o fato que a desafia, comparar, revelar a escolha, comprovar a consequência ou transferir ao leitor. Duas telas com o mesmo verbo viram uma. Quem decide a extensão é o argumento. Na referência, 70 dos 100 tinham 7 ou 8 slides. Isso é uma medida daquele perfil, não uma meta.
@@ -49,7 +49,7 @@ Procure no pedido o **tema ou material bruto**, o **leitor**, a **marca** (voz, 
 1. **Inventário do material.** Liste os fatos com as quatro coordenadas, o que falta e o que **não** pode ser dito. Faça as contas, mostre a conta e marque [cálculo]. Para pautas que dependem de pesquisa, use `referencias/apuracao.md`.
 2. **Ângulos.** Ofereça de 2 a 4 ângulos com consequências editoriais diferentes: outra pergunta do leitor, outra prova decisiva, outro fecho. Escolha um e diga por quê em uma ou duas frases.
 3. **Brief de pauta.** Use cinco campos: leitor, pergunta, tese provisória, evidência decisiva e o que a peça permitirá compreender ou fazer.
-4. **Três caminhos de capa.** Os três precisam diferir no enquadramento e na relação entre texto e imagem. Três paráfrases da mesma manchete contam como uma ideia só. Para cada caminho, apresente título, linha de apoio (se necessária), ideia visual, a pergunta que abre, o slide que a paga e o quanto depende da imagem. Escolha um e justifique pelo roteiro que ele permite. Mostre também **uma opção atraente descartada** e diga que fato ou que leitor a derruba. Os mecanismos de capa e de título estão em `referencias/manual-editorial.md`, eixos 1 e 8.
+4. **Três caminhos de capa.** Os três precisam diferir no enquadramento e na relação entre texto e imagem. Três paráfrases da mesma manchete contam como uma ideia só. Para cada caminho, apresente título, linha de apoio (se necessária), ideia visual, o gancho e o slide que o paga, a pergunta principal que a capa anuncia e o slide que a resolve, e o quanto depende da imagem. Escolha um e justifique pelo roteiro que ele permite. Mostre também **uma opção atraente descartada** e diga que fato ou que leitor a derruba. Os mecanismos de capa e de título estão em `referencias/manual-editorial.md`, eixos 1 e 8.
 5. **Mapa narrativo.** Escolha um mapa condicional do eixo 2 do manual, ou justifique outra ordem, e liste as funções antes de escrever o texto.
 6. **Sequência em tabela.** Use as colunas nº | função (verbo) | **texto final, exatamente como entra na arte** | direção visual | passagem para a próxima tela | fonte. Indique quebras de linha gráficas com " / ". As notas de produção ficam fora da coluna de texto final. A direção visual segue o formato de brief do eixo 4: sujeito, ação, ambiente, recorte, relação texto–imagem, procedência e alternativa caso o asset não exista.
 7. **Fecho e CTA.** Mostre onde o argumento se encerra e considere fechar ali. Escolha no menu do eixo 6 e diga se o último gesto **resolve, convida, provoca resposta ou apenas mostra**. Se a legenda fizer parte do pedido, use-a para acrescentar contexto, crédito, fonte ou ação. Ela não serve para corrigir uma capa enganosa.
@@ -76,13 +76,13 @@ Os formatos de entrega de cada passo, já preenchíveis, estão em `referencias/
 
 ## 7. Checklist antes de entregar
 
-- [ ] Quem vê só a capa consegue dizer que pergunta o carrossel responde, e existe um slide que a responde.
+- [ ] Quem vê só a capa (título, apoio e imagem) consegue dizer que pergunta **principal** o carrossel responde, além do gancho. Existe um slide que responde a cada uma.
 - [ ] O slide 2 acrescenta informação, sem repetir a capa nem adiar a resposta sem motivo.
 - [ ] Os números estão com sujeito, unidade, período, certeza e denominador. As contas estão conferidas.
 - [ ] Nenhuma frase transforma "ainda não sabemos" em perda, ganho, economia ou causa.
 - [ ] A leitura só dos títulos forma uma linha de raciocínio. A leitura só das imagens não contradiz o texto.
 - [ ] Cada imagem tem procedência e pode ser produzida pelo editor. Ilustrações e simulações estão rotuladas como tais.
-- [ ] O texto continua legível na miniatura. A capa funciona reduzida a cerca de um quinto do tamanho.
+- [ ] O texto continua legível na miniatura. A capa funciona reduzida a cerca de um quinto do tamanho. A linha de apoio que carrega informação tem pelo menos cerca de 48 px numa arte de 1080 px de largura.
 - [ ] O fecho corresponde ao objetivo. Se há pedido, ele faz sentido para quem leu até ali. Se não há produto, não há oferta.
 - [ ] A voz é a da marca de destino, sem bordão, estética ou autoridade da referência.
 - [ ] As lacunas que afetam a publicação estão listadas, cada uma com o dado que a resolveria.

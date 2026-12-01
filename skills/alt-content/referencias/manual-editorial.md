@@ -135,6 +135,8 @@ Uma técnica recorrente não tem efeito comprovado só por ser recorrente. O cad
 | **Redefine** | P001 (roubo → inspiração; faturou → previsão), P018 | Cuidado: se a redefinição desfaz a capa, a capa estava errada. |
 | **Adia** | P015 (rumor esclarecido só no S05) | Só com contexto que prepare a resposta e prazo curto. Em P015 a demora não foi paga, porque o kit prometido nunca vem. |
 
+**Gancho e pergunta principal.** [inf, a partir da linha de apoio que muda o destinatário em P020, P063 e P067] O título costuma abrir uma curiosidade que se resolve cedo, enquanto a linha de apoio anuncia o que a peça inteira entrega ao leitor. Se o apoio só repete os fatos do título, quem vê apenas a capa sabe qual é o gancho, mas não sabe para que serve a peça.
+
 **Decisão prática.** Antes de escrever a capa, complete esta frase: "Depois da capa, o leitor quer descobrir ___ (o quê / por quê / como). O slide ___ entrega isso. Ao receber a resposta, ele passa a querer saber ___." Se a última lacuna ficar vazia, a peça termina na resposta e cabe em poucos slides.
 
 ---
@@ -309,6 +311,7 @@ Para cada tela, informe:
 1. Reduza a capa a cerca de 20% e leia o título. Se não ler, corte palavras ou aumente o corpo.
 2. Identifique o elemento de maior contraste e veja se é o que a pergunta da capa precisa.
 3. Verifique se o texto cobre a evidência. Se cobrir, mova o texto, não a evidência.
+4. Teste a linha de apoio. Se ela carrega a pergunta principal da peça (ver eixo 1, "Gancho e pergunta principal"), também precisa sobreviver à miniatura. Num teste de renderização feito ao montar esta skill (capa de 1080 × 1350 px reduzida a 216 × 270 px), um apoio de 30 px ficou ilegível, um de 40 px em seminegrito ficou no limite e um de 48 px em seminegrito ficou legível. Use cerca de 48 px (aproximadamente 4,5% da largura) como piso para o apoio que carrega informação, e o dobro disso ou mais para o título. Uma grade de 120 ícones de 56 px continuou legível como proporção, embora os ícones não possam ser contados um a um.
 
 ---
 

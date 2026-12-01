@@ -45,9 +45,11 @@ Formatos de entrega da skill, prontos para preencher. Os campos marcados com * s
 | Título* | | | |
 | Linha de apoio | | | |
 | Ideia visual* | [o que se vê, procedência] | | |
-| Pergunta que abre* | | | |
+| Gancho: pergunta que abre* | | | |
 | Tipo de curiosidade | o quê / por quê / como | | |
-| Slide que paga* | | | |
+| Slide que paga o gancho* | | | |
+| Pergunta principal anunciada na capa* (onde: título ou apoio) | | | |
+| Slide que resolve a pergunta principal* | | | |
 | Depende da imagem? | sim / parcialmente / não, e por quê | | |
 | Risco | | | |
 
