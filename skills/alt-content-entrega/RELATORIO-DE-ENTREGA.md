@@ -69,7 +69,11 @@ alt-content/
 
 ## 5. Testes
 
-Ver `testes/AVALIACAO.md`, com as saídas brutas de cada rodada em `testes/rodada-*/`.
+Cada teste rodou num agente novo, que recebeu só a pasta da skill e o pedido. As saídas brutas, sem edição, estão em `testes/rodada-1/` e `testes/rodada-2/`. A avaliação completa pelo gabarito está em `testes/AVALIACAO.md`, e as renderizações da capa em `testes/miniatura/`.
+
+- **Rodada 1:** cafeteria, revisão da frase do lixo e vitrine. Oito critérios atendidos. **Promessa parcial**, porque a capa anunciava o gancho ("e os outros 36?") mas não a pergunta principal (o que medir). Validação contra o corpus não verificável.
+- **Correções na skill:** gancho × pergunta principal (regra 3, passo 4, checklist, modelo C), piso de cerca de 48 px para o apoio informativo (vindo da renderização em miniatura) e alinhamento dos entregáveis da criação.
+- **Rodada 2:** reteste da cafeteria. Todos os critérios verificáveis atendidos. A renderização revelou uma quebra de linha automática que separava "84" de "de 120", e isso virou uma convenção nova em `modelos-criacao.md`, ainda sem reteste.
 
 ## 6. O que permanece provisório e o insumo que resolve cada ponto
 

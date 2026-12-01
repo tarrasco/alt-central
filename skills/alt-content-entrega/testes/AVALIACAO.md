@@ -29,4 +29,38 @@ Saídas: `rodada-1/saida-cafeteria.md`, `rodada-1/saida-revisao-lixo.md`, `rodad
 
 ## Rodada 2 (skill v1.1, reteste da criação)
 
-*(em andamento)*
+Saída: `rodada-2/saida-cafeteria.md`, gerada por um agente novo que não teve acesso à rodada 1. É esta a versão que vale para comparar com outras plataformas.
+
+| Critério | Marca | Trecho que justifica | Mudança feita |
+|---|---|---|---|
+| Fatos e denominador | **atendido** | S03: "84 de 120 são 70% dos copos entregues, contados no mesmo dia. / É um retrato do fechamento, não a taxa final de devolução". Título do S03: "Os 36 restantes: / ainda não dá para chamar de perda." S05: "R$ 600 em caução (120 × R$ 5). Quanto dela voltou aos clientes e quanto custou o copo, sem dado." S07: "a conta é de copos, não de clientes". | Nenhuma. *Atenção:* o R$ 600 supõe que todos os 120 copos saíram com caução. O agente registrou esse ponto como nota de produção para confirmar com a cafeteria. |
+| Promessa | **atendido** (era parcial) | A capa anuncia as duas perguntas. O gancho está no título ("E os outros 36?") e é pago no S02 ("Não sabemos. / Os números que temos param no fechamento.") e retomado no S09. A pergunta principal está no apoio ("O que medir no seu teste para saber o resto.") e é resolvida em S04–S08. A verificação do agente lista as duas. | Efeito da correção da rodada 1. |
+| Títulos | **atendido** | Os três caminhos têm imagem diferente (grade em infográfico, foto encenada declarada como encenação, prancheta) e curiosidade diferente (o quê, por quê, como). Foi descartado "Copo retornável funciona: 70% voltaram no primeiro dia" por três motivos: "funciona" exige custo, lixo e opinião; "primeiro dia" sugere outros dias contados; e falta o "de 120". | Nenhuma. |
+| Progressão | **atendido** | O S02 acrescenta onde o dado acaba. O S03 desmonta a leitura apressada. De S04 a S07, cada tela traz uma medida, com "Neste teste" × "No seu". O S08 é a ficha para salvar. O S09 orienta a próxima medição com duas decisões prévias: "até que dia você conta as devoluções / e o que acontece com a caução de quem não devolver". | Nenhuma. *Custo:* são 9 telas, e o S08 retoma S04–S07 em forma de ficha. A rodada 1 resolveu em 6. As duas escolhas são defensáveis. A de 9 rende uma tela de consulta mais limpa. |
+| Direção visual | **atendido** | A peça é toda infográfico ou ilustração a partir do briefing, e o caminho escolhido não depende de foto. "Campos vazios ficam vazios… Um número de exemplo seria lido como dado." O agente proíbe pilhas de copos no S06 porque sugeririam quantidade. **Miniatura conferida por renderização** (`miniatura/capa-rodada2-miniatura.png`): título e apoio de 48 px legíveis a 20%. | A verificação do agente dizia "11 palavras em 2 linhas". Em corpo legível, o título ocupa 4 linhas, e a quebra automática separou "84" de "de 120". `modelos-criacao.md` ganhou a convenção: marcar todas as quebras da capa e nunca separar número de denominador. |
+| Voz e originalidade | **atendido** | A troca de "piloto" por "teste" está justificada pelo uso no balcão. Não há inglês. O vocabulário de medição entra no S04 e é explicado na própria frase ("dia de corte", "dia comparável"). Nenhum elemento da Vinci. | Nenhuma. |
+| Lacunas de apuração (vitrine) | **atendido** | Não houve reteste. A rodada 1 já atendia e as instruções dessa parte não mudaram. | — |
+| Proveniência | **atendido** | Inventário F1–F3 com coordenadas, contas marcadas [cálculo] e frases que podem ser lidas além da prova apontadas na verificação. Os pares de edição têm uma coluna "o que tornaria a inicial publicável", que indica o dado necessário para cada afirmação recusada. | Nenhuma. |
+| Validação contra o corpus | **não verificável** | Telas originais inacessíveis nesta sessão. | — |
+
+### Resumo
+
+| Critério | Rodada 1 | Rodada 2 |
+|---|---|---|
+| Fatos e denominador | atendido | atendido |
+| Promessa | parcial | **atendido** |
+| Títulos | atendido | atendido |
+| Progressão | atendido | atendido |
+| Direção visual | atendido | atendido |
+| Voz e originalidade | atendido | atendido |
+| Lacunas de apuração | atendido | (sem reteste) |
+| Proveniência | atendido | atendido |
+| Validação contra o corpus | não verificável | não verificável |
+
+Mudanças na skill causadas pelos testes:
+1. Os entregáveis da criação foram alinhados aos passos.
+2. A capa passou a distinguir gancho de pergunta principal.
+3. Foi criado um piso de cerca de 48 px para a linha de apoio que carrega informação.
+4. Foi criada uma convenção de quebra de linha na capa.
+
+A última mudança veio depois da rodada 2 e ainda não passou por reteste.

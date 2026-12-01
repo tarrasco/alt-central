@@ -69,6 +69,7 @@ Formatos de entrega da skill, prontos para preencher. Os campos marcados com * s
 
 **Convenções**
 - " / " marca uma quebra de linha gráfica dentro da tela. Use "Título:", "Texto:" e "Nota de rodapé:" para separar blocos da mesma tela.
+- Na capa, marque **todas** as quebras do título no corpo em que ele será lido, porque um título de cerca de 10 palavras costuma ocupar 3 ou 4 linhas. Não quebre entre número e unidade ou denominador ("84 / de 120" ✗ → "84 de 120 copos" ✓), entre artigo e substantivo, nem antes da palavra decisiva quando ela precisa do destaque. Esta regra vem de um teste de renderização feito ao montar a skill, em que a quebra automática separou "84" de "de 120".
 - Palavra em destaque: indique na coluna **direção visual** ("destacar 'fechamento'"), nunca com marcação dentro do texto final.
 - Notas de produção (o que conferir, o que pedir ao cliente) ficam abaixo da tabela, numeradas, e nunca dentro da coluna de texto final.
 
