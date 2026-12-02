@@ -128,6 +128,42 @@ Recomendo o [n], porque [motivo]. Evitaria "[opção tentadora]", porque [fato].
 
 ---
 
+## G2. Padrão de entrega pronto para copiar (formato usado pela equipe ALT)
+
+Quando o usuário pedir carrosséis prontos para postar, entregue cada peça neste formato, num bloco de texto próprio:
+
+```
+CARROSSEL N · [TEMA]
+
+HOOKS TEXTUAIS (5, cada um com um mecanismo diferente)
+1. Choque: …
+2. Número: …
+3. Pergunta: …
+4. Omissão: …
+5. Veredito, cena ou contra-crença: …
+
+HOOKS VISUAIS (3)
+A. Incongruência: …
+B. Comparação: …
+C. Cena ou evidência: …
+
+CAPA ESCOLHIDA (hook X + visual Y)
+[Título com quebras de linha]
+[Linha de apoio que leva o tema ao negócio do leitor]
+
+CARD 2 · VIRADA: paga a capa e abre a segunda pergunta
+CARD 3 a 5 · DESENVOLVIMENTO: um motivo ou mecanismo por card, numerado, cada um com exemplo ou cena
+CARD 6 · TESE: a frase que resume o argumento
+CARD 7 · APLICAÇÃO: 3 ou 4 decisões executáveis
+CARD 8 · CHAMADA: o pedido (salvar, enviar, comentar, direct), separado da tese
+
+LEGENDA (3 a 4 linhas)
+```
+
+- Escreva frases completas e naturais, de 2 a 4 por card. Evite cards de uma palavra só.
+- Os hooks precisam variar de mecanismo, não só de palavras.
+- Dados que o usuário fornece entram como ele os informou. Pergunte apenas sobre dados que não vieram dele.
+
 ## H. Entrada incompleta, sem dados nem fontes
 
 1. Liste as afirmações implícitas no pedido. Em "a loja dobrou as vendas depois de mudar a vitrine", são duas: **dobrou** (número) e **depois de/por causa de** (atribuição).
