@@ -272,7 +272,7 @@ Pauta → redação (ALT) → revisão factual (seção 9.6) → **aprovação d
 
 ---
 
-## 8. Banco de pautas (30)
+## 8. Banco de pautas (32)
 
 Ao lado de cada pauta, o mecanismo da Vinci que ela usa, com o post do caderno entre parênteses.
 
@@ -308,8 +308,10 @@ Ao lado de cada pauta, o mecanismo da Vinci que ela usa, com o post do caderno e
 | A28 | P5 | Dump do mês, com o que aprendi | Fã | Carrossel de fotos | Álbum (P079) | Fotos do mês |
 | A29 | P5 | Viagem com olhar de branding: o que uma marca local me ensinou | Desconhecido | Carrossel ou reels | Análise em campo | Quando viajar |
 | A30 | P5 | Planejando 2027 a dois | Fã | Reels ou carrossel | Bastidor pessoal | **[confirmar a dose de fé e família]** |
+| A31 | P1/P2 | Meu perfil atrai gente que gosta de mim. Não quem pode me contratar. (diagnóstico aplicado a si mesma) | Curioso / Seguidor | Carrossel | A agência como exemplo do próprio método (P031) | Briefing ✔. Desenvolvido em `carrosseis-tres-facetas.md` (C2). |
+| A32 | P1 | Spotify Wrapped: todo fim de ano, milhões fazem propaganda grátis | Curioso / Desconhecido | Carrossel | Caso → mecanismos → objeção → transferência (P043) | Fontes públicas ✔. Desenvolvido em `carrosseis-tres-facetas.md` (C3). Publicar logo após o lançamento do Wrapped 2026. |
 
-O calendário de dezembro usa 12 destas pautas. As outras 18 ficam para janeiro em diante.
+O calendário de dezembro usa 12 destas pautas. A31 e A32 entram como substitutas ou extras: o A32 depende da data do Wrapped. As demais ficam para janeiro em diante. O A14 está desenvolvido em `carrosseis-tres-facetas.md` (C1).
 
 ---
 
